@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Ceará no Prato</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#25D366">
+
+<style>
+body { font-family: Arial, sans-serif; background:#f4f4f4; padding:15px; }
+h1, h2 { text-align:center; }
+.card { background:#fff; padding:15px; margin-bottom:15px; border-radius:8px; }
+label { display:block; margin:6px 0; }
+button {
+  background:#25D366;
+  color:#fff;
+  padding:14px;
+  border:none;
+  width:100%;
+  font-size:16px;
+  border-radius:8px;
+}
+</style>
+</head>
+<body>
+
+<h1>🍽️ Ceará no Prato</h1>
+
+<div class="card">
+<h2>Escolha seu prato</h2>
+<label><input type="radio" name="prato" value="Arroz, feijão e Costela Cozida - R$24,90"> Costela Cozida (R$24,90)</label>
+<label><input type="radio" name="prato" value="Arroz, feijão e Parmegiana de Frango - R$22,90"> Parmegiana de Frango (R$22,90)</label>
+<label><input type="radio" name="prato" value="Cuscuz Recheado - R$19,99"> Cuscuz Recheado (R$19,99)</label>
+<label><input type="radio" name="prato" value="Arroz, feijão e Frango Grelhado - R$17,90"> Frango Grelhado (R$17,90)</label>
+<label><input type="radio" name="prato" value="Arroz, feijão e Bisteca com Ovo - R$23,90"> Bisteca com Ovo (R$23,90)</label>
+<label><input type="radio" name="prato" value="Arroz, feijão e Calabresa Acebolada - R$18,90"> Calabresa Acebolada (R$18,90)</label>
+</div>
+
+<div class="card">
+<h2>Acompanhamentos</h2>
+<label><input type="checkbox" value="Batata Palha"> Batata Palha</label>
+<label><input type="checkbox" value="Farofa"> Farofa</label>
+<label><input type="checkbox" value="Salada"> Salada</label>
+</div>
+
+<div class="card">
+<h2>Adicional</h2>
+<label><input type="checkbox" value="Ovo frito (+R$2,00)"> Ovo frito (+R$2,00)</label>
+</div>
+
+<div class="card">
+<h2>Bebidas</h2>
+<label><input type="checkbox" value="Coca-Cola 2L (R$15,00)"> Coca-Cola 2L</label>
+<label><input type="checkbox" value="Coca Lata (R$7,00)"> Coca Lata</label>
+<label><input type="checkbox" value="Guaraná Zero 1,5L (R$11,00)"> Guaraná Zero 1,5L</label>
+</div>
+
+<button onclick="finalizarPedido()">Finalizar Pedido no WhatsApp</button>
+
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('service-worker.js');
+}
+
+function finalizarPedido() {
+  let prato = document.querySelector('input[name="prato"]:checked');
+  if (!prato) {
+    alert("Escolha um prato");
+    return;
+  }
+
+  let extras = [];
+  document.querySelectorAll('input[type="checkbox"]:checked').forEach(i => extras.push(i.value));
+
+  let mensagem = Olá! Gostaria de fazer meu pedido:%0A%0A🍽️ Prato: ${prato.value};
+
+  if (extras.length > 0) {
+    mensagem += %0A%0A➕ Extras:%0A- ${extras.join('%0A- ')};
+  }
+
+  mensagem += %0A%0A💳 Forma de pagamento:%0A- Crédito%0A- Débito%0A- Pix;
+
+  let telefone = "5516988027542";
+  window.open(https://wa.me/${telefone}?text=${mensagem}, "_blank");
+}
+</script>
+
+</body>
+</html>
